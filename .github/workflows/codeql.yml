@@ -56,14 +56,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
       - name: checkout opentelemetry-cpp
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: open-telemetry/opentelemetry-cpp
-          ref: v1.28.0
+          ref: c7b64ec660c1b6c65dff0932b3d1c3483bc6db64 # v1.30.0
           persist-credentials: false
       - name: setup dependencies
         run: |
@@ -94,7 +94,7 @@ jobs:
           cmake --build .cmake-build -j"$(nproc)"
           cmake --install .cmake-build --prefix="${GITHUB_WORKSPACE}/sandbox"
       - name: upload sandbox
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: otel-install
           path: |
@@ -115,7 +115,7 @@ jobs:
         working-directory: ${{ fromJson(needs.discover-configs.outputs.dirs) }}
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@ccd8616d44fd3846e67624a50d5aad6d37bf2d25 # v2.22.1
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
       - name: checkout otel contrib
@@ -123,19 +123,20 @@ jobs:
         with:
           persist-credentials: false
       - name: download otel install
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: otel-install
           path: .
-      - name: Setup dependencies
-        working-directory: "${{ matrix.working-directory }}"
+      - name: Install system deps
+        uses: $/.github/actions/setup_env
+        with:
+          install-apt-packages: true
+          working-directory: "${{ matrix.working-directory }}"
+      - name: Install otel deps
         run: |
-          sudo apt update -y
-          xargs -a ../../apt-packages.txt sudo apt install -y --no-install-recommends --no-install-suggests
-          xargs -a apt-packages.txt sudo apt install -y --no-install-recommends --no-install-suggests
-          xargs -a ../../otel-apt-packages.txt sudo apt install -y --no-install-recommends --no-install-suggests
+          xargs -a otel-apt-packages.txt sudo apt install -y --no-install-recommends --no-install-suggests
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           config-file: "${{ matrix.working-directory }}/codeql-config.yml"
           languages: cpp
@@ -151,6 +152,6 @@ jobs:
             -DWITH_EXAMPLES=OFF
           cmake --build .cmake-build -j"$(nproc)"
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@6f2ac81f5cd81fe351a197ba0b00d91d03cd2aee # v4.39.0
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
         with:
           category: "${{ matrix.working-directory }}"
