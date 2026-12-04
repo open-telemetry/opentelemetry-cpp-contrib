@@ -1,4 +1,4 @@
-ARG image=amazonlinux:2027.0.20261120.0@sha256:a3f3bd43b9ca54852d1b3073addcc3164ba57c4ef99a789c79f471313336134e
+ARG image=amazonlinux:2027.0.20261127.0@sha256:d871f2e338a5a94dca6b03b9aab3450d1fc12aed88d804f47f69c99e2d50d007
 FROM $image AS build
 
 ARG otel_cpp_version=1.17.0
