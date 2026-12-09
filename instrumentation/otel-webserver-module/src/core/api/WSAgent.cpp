@@ -89,6 +89,8 @@ WSAgent::term()
     {
         mAgentCore->stop();
     }
+
+    return OTEL_SUCCESS;
 }
 
 OTEL_SDK_STATUS_CODE
