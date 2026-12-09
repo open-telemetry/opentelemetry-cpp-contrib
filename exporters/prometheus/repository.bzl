@@ -81,7 +81,7 @@ def io_opentelemetry_cpp_contrib_deps():
     maybe(
         http_archive,
         name = "com_googlesource_code_re2",  # 2023-06-01
-        sha256 = "e5906cd942c9b8e4f872b628cf68be37f440f252f7797c54c92145c68ea21844",
-        strip_prefix = "re2-2da0056814cf180480a19f5cf811e7e1c054bf6d",
-        urls = ["https://github.com/google/re2/archive/2da0056814cf180480a19f5cf811e7e1c054bf6d.zip"],
+        sha256 = "bbb68ee49e1b9991b3d62566fe1b6f1b1b5d0e026444ca0fb1dac556b2f45d43",
+        strip_prefix = "re2-f8d59480c652c6ced3de7de5a54f43769c6feb1a",
+        urls = ["https://github.com/google/re2/archive/f8d59480c652c6ced3de7de5a54f43769c6feb1a.zip"],
     )
