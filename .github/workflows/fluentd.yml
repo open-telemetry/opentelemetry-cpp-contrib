@@ -77,3 +77,8 @@ jobs:
           cmake --build . -j$(nproc)
           ctest -j1 --output-on-failure
           cmake --install . --prefix="${GITHUB_WORKSPACE}/sandbox"
+      - name: Check installed Fluentd package version
+        run: |
+          cmake -S opentelemetry-cpp-contrib/exporters/fluentd/test/package \
+            -B exporters-fluentd/test-package \
+            -DCMAKE_PREFIX_PATH="${GITHUB_WORKSPACE}/sandbox"

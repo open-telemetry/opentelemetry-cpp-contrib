@@ -40,6 +40,9 @@ To use the library from a CMake project, you can locate it directly with
  `find_package` and use the imported targets from generated package
  configurations. As of now, this will import targets for both `trace` and `logs`.
 
+If you specify a version, use the exact [Fluentd exporter version](CHANGELOG.md),
+not the OpenTelemetry C++ SDK version.
+
 ```cmake
 # CMakeLists.txt
 find_package(opentelemetry-cpp CONFIG REQUIRED)
