@@ -34,7 +34,7 @@ jobs:
       - name: Release
         # zizmor: ignore[superfluous-actions] `gh release create` is not equivalent here:
         # it errors when the release already exists and generates different notes.
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
   upload-release-artifacts:
     if: startsWith(github.ref, 'refs/tags/nginx')
     runs-on: ubuntu-24.04
@@ -53,7 +53,7 @@ jobs:
       - name: Upload release artifacts
         # zizmor: ignore[superfluous-actions] `gh release upload` has no equivalent of
         # fail_on_unmatched_files, so an empty artifact glob would pass silently.
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           fail_on_unmatched_files: true
           files: ./artifacts/*
