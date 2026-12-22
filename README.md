@@ -32,7 +32,7 @@ you're more than welcome to participate!
 * [Doug Barker](https://github.com/dbarker)
 * [Lalit Kumar Bhasin](https://github.com/lalitb), Microsoft
 * [Marc Alff](https://github.com/marcalff), Oracle
-* [Tom Tan](https://github.com/ThomsonTan), Microsoft
+* [Tom Tan](https://github.com/ThomsonTan)
 
 For more information about the maintainer role, see the [community repository](https://github.com/open-telemetry/community/blob/main/guides/contributor/membership.md#maintainer).
 
