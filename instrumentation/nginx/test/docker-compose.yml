@@ -40,6 +40,6 @@ services:
     ports:
       - "3500:3500"
   php-backend:
-    image: php:8.6.1-fpm@sha256:a38260cd07f22cf7e1b1bc52c467913fc7b1a54c5d9c6f83334e773b5d1c1713
+    image: php:8.6.1-fpm@sha256:cc26e15a96c62e9851b836c8f4ebf275092f6c0ae7205b0b768dbb281396b7e7
     volumes:
       - ${TEST_ROOT:-.}/backend/php/:/var/www/html/php
