@@ -34,7 +34,7 @@ jobs:
       - name: Release
         # zizmor: ignore[superfluous-actions] `gh release create` is not equivalent here:
         # it errors when the release already exists and generates different notes.
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
   upload-release-artifacts:
     if: startsWith(github.ref, 'refs/tags/nginx')
     runs-on: ubuntu-24.04
@@ -53,7 +53,7 @@ jobs:
       - name: Upload release artifacts
         # zizmor: ignore[superfluous-actions] `gh release upload` has no equivalent of
         # fail_on_unmatched_files, so an empty artifact glob would pass silently.
-        uses: softprops/action-gh-release@b8fc24e13ab96efed5a0dd7ec0e96411a26065e3 # v3.1.0
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3.1.1
         with:
           fail_on_unmatched_files: true
           files: ./artifacts/*
@@ -73,7 +73,7 @@ jobs:
       - name: Setup Elixir/Erlang
         uses: erlef/setup-beam@54075bcc5e249e4758d363f27d099f55d843f124 # v1.24.1
         with:
-          otp-version: '29.2'
+          otp-version: '29.2.1'
           elixir-version: 'v1.20.5'
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
