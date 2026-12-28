@@ -1,5 +1,5 @@
 [requires]
-boost/1.91.0
+boost/1.93.0
 opentelemetry-cpp/1.26.0
 
 [generators]
